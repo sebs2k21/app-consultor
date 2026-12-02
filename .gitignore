@@ -3,3 +3,12 @@ dist/
 .expo/
 web-build/
 *.log
+
+# configuração local (IP da API, segredos)
+.env
+.env.*
+!.env.example
+
+# projetos nativos gerados por "expo prebuild" / "expo run:*"
+mobile/android/
+mobile/ios/
