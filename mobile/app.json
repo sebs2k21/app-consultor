@@ -1,0 +1,45 @@
+{
+  "expo": {
+    "name": "App do Consultor",
+    "slug": "app-consultor",
+    "version": "3.4.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "bundleIdentifier": "com.exemplo.appconsultor",
+      "supportsTablet": false,
+      "infoPlist": {
+        "NSLocationAlwaysAndWhenInUseUsageDescription": "Precisamos da sua localização.",
+        "NSLocationWhenInUseUsageDescription": "Precisamos da sua localização.",
+        "NSCameraUsageDescription": "Precisamos da câmera.",
+        "UIBackgroundModes": ["location"]
+      }
+    },
+    "android": {
+      "package": "com.exemplo.appconsultor",
+      "permissions": [
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_BACKGROUND_LOCATION",
+        "CAMERA",
+        "READ_EXTERNAL_STORAGE",
+        "WRITE_EXTERNAL_STORAGE",
+        "READ_CONTACTS"
+      ]
+    },
+    "web": {
+      "bundler": "metro"
+    },
+    "plugins": [
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "compileSdkVersion": 34,
+            "targetSdkVersion": 33
+          }
+        }
+      ]
+    ]
+  }
+}
