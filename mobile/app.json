@@ -2,44 +2,59 @@
   "expo": {
     "name": "App do Consultor",
     "slug": "app-consultor",
-    "version": "3.4.0",
+    "version": "3.5.0",
     "orientation": "portrait",
     "userInterfaceStyle": "light",
     "ios": {
       "bundleIdentifier": "com.exemplo.appconsultor",
+      "buildNumber": "350",
       "supportsTablet": false,
       "infoPlist": {
-        "NSLocationAlwaysAndWhenInUseUsageDescription": "Precisamos da sua localização.",
-        "NSLocationWhenInUseUsageDescription": "Precisamos da sua localização.",
-        "NSCameraUsageDescription": "Precisamos da câmera.",
-        "UIBackgroundModes": ["location"]
+        "NSAppTransportSecurity": { "NSAllowsArbitraryLoads": false, "NSAllowsLocalNetworking": true }
       }
     },
     "android": {
       "package": "com.exemplo.appconsultor",
-      "permissions": [
-        "ACCESS_FINE_LOCATION",
-        "ACCESS_COARSE_LOCATION",
-        "ACCESS_BACKGROUND_LOCATION",
-        "CAMERA",
-        "READ_EXTERNAL_STORAGE",
-        "WRITE_EXTERNAL_STORAGE",
-        "READ_CONTACTS"
+      "versionCode": 350,
+      "allowBackup": false,
+      "permissions": ["android.permission.ACCESS_FINE_LOCATION", "android.permission.ACCESS_COARSE_LOCATION", "android.permission.CAMERA"],
+      "blockedPermissions": [
+        "android.permission.ACCESS_BACKGROUND_LOCATION",
+        "android.permission.READ_CONTACTS",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "android.permission.RECORD_AUDIO",
+        "android.permission.SYSTEM_ALERT_WINDOW"
       ]
     },
     "web": {
       "bundler": "metro"
     },
     "plugins": [
+      "expo-status-bar",
       [
-        "expo-build-properties",
+        "expo-location",
         {
-          "android": {
-            "compileSdkVersion": 34,
-            "targetSdkVersion": 33
-          }
+          "locationWhenInUsePermission": "O App do Consultor usa sua localização para registrar o check-in na propriedade visitada e a posição de cada foto da lavoura.",
+          "locationAlwaysAndWhenInUsePermission": false,
+          "locationAlwaysPermission": false,
+          "locationFullAccuracyPermission": "A localização precisa confirma que o check-in foi feito na propriedade visitada.",
+          "motionUsagePermission": false,
+          "isIosBackgroundLocationEnabled": false,
+          "isAndroidBackgroundLocationEnabled": false
         }
-      ]
+      ],
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "O App do Consultor usa a câmera para fotografar a lavoura e as ocorrências (pragas, doenças e plantas daninhas) durante a visita técnica.",
+          "photosPermission": false,
+          "microphonePermission": false
+        }
+      ],
+      ["expo-sqlite", { "useSQLCipher": true }],
+      ["expo-secure-store", { "faceIDPermission": false, "configureAndroidBackup": true }],
+      "expo-background-task"
     ]
   }
 }
