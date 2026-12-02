@@ -1,16 +1,27 @@
 import { Router } from "express";
-import { db } from "../db";
+import type { Banco } from "../db";
+import { consultorDa } from "../middleware/auth";
+import { assincrono } from "../middleware/erros";
 
-const router = Router();
+// O app guarda estas listas no aparelho para fazer a visita sem sinal.
+export function rotasCatalogo(db: Banco) {
+  const router = Router();
 
-router.get("/produtores", async (req, res) => {
-  const lista = await db.produtoresDoConsultor((req as any).consultorId);
-  res.json(lista);
-});
+  // Sem CPF: o aparelho não precisa dele e pode ser perdido (RN11 / LGPD).
+  router.get(
+    "/produtores",
+    assincrono(async (req, res) => {
+      res.json(await db.produtoresDoConsultor(consultorDa(req)));
+    }),
+  );
 
-router.get("/produtos", async (_req, res) => {
-  const lista = await db.produtos();
-  res.json(lista);
-});
+  // Devolve ativos e inativos com o campo "ativo": o app só oferece os ativos (RN06).
+  router.get(
+    "/produtos",
+    assincrono(async (_req, res) => {
+      res.json(await db.produtos());
+    }),
+  );
 
-export default router;
+  return router;
+}
